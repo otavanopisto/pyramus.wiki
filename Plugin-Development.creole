@@ -1,5 +1,3 @@
-#summary Plugin development documentation
-
 ==Setting up plugin development environment==
 
   * TODO: Eclipse
