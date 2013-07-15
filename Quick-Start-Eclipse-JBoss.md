@@ -5,7 +5,6 @@
 - Download and extract Eclipse (http://www.eclipse.org/downloads/)
 - Start Eclipse
 - Install following items from "http://download.eclipse.org/releases/indigo" update site
-- Collaboration
 - Web, XML, Java EE and OSGi Enterprise Development
 - Dali Java Persistence Tools - JPA Support
 - Eclipse Faceted Project Framework
