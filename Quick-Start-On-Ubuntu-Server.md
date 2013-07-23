@@ -33,7 +33,7 @@ Add new administrative user for JBoss
 - Type of user: Management user
 - Realm: ManagementRealm
 
-    # sudo -u jboss /opt/jboss-as-7.1.1.Final/bin/add-user.sh
+        # sudo -u jboss /opt/jboss-as-7.1.1.Final/bin/add-user.sh
 
 Download MySQL driver
 
