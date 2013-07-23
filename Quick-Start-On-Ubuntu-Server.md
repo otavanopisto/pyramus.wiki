@@ -44,7 +44,7 @@ Extract driver into JBoss
 
 Edit /opt/jboss-as-7.1.1.Final/standalone/configuration/standalone.xml with your favourite text editor
 
-    # sudo -u jboss vi /opt/jboss-as-7.1.1.Final/standalone/configuration/standalone.xml 
+    # sudo -u jboss nano /opt/jboss-as-7.1.1.Final/standalone/configuration/standalone.xml 
 
 Locate "urn:jboss:domain:datasources:1.0" -subsystem. Find drivers inside in and add mysql driver inside that. 
 
@@ -88,7 +88,9 @@ Locate interfaces and change the contents of public interface to `<any-address/>
 Install MySQL
 
     sudo apt-get install mysql-server
+
 Login to MySQL as root and create new database and user for it.
+
     # mysql -p -u root
     > create database pyramus default charset utf8;  
     > create user 'pyramus'@'localhost' identified by 'password';
@@ -129,9 +131,11 @@ Locate "urn:jboss:domain:security:1.1" -subsystem and add new security domain in
 Locate "urn:jboss:domain:webservices:1.1" -subsystem and change wsdl-host to `jbossws.undefined.host`. 
 
 Locate "extensions" -tag and add system-properties tag below it:
+
     <system-properties>
       <property name="PyramusWSAllowedIPs" value="127.0.0.1"/>
     </system-properties>
+
 If webservices should be accessible from other locations more IP addresses can be added. Values should be separated by comma. 
 
 Save and close the file.
