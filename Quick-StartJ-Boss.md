@@ -95,7 +95,7 @@ TODO
 - Locate subsystem urn:jboss:domain:webservices:1.1 and change wsdl-host to **jbossws.undefined.host**
 - Locate interfaces and change the contents of public interface to **`<any-address/>`**
 - Locate interfaces and change the contents of unsecure interfacde to **`<any-address/>`**
-- Insert new tag **`<system-properties>`** below extensions tag (if does not already exist) and add **`<property name="PyramusWSAllowedIPs" value="127.0.0.1"/>`** under it. If WebServices should be accessible from other locations more IP addresses can be added. Values should be separated by comma.
+- Insert new tag `<system-properties>` below extensions tag (if does not already exist) and add `<property name="PyramusWSAllowedIPs" value="127.0.0.1"/>` under it. If WebServices should be accessible from other locations more IP addresses can be added. Values should be separated by comma.
 
 ## Setup
 
