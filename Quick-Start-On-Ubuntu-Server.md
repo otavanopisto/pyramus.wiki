@@ -35,11 +35,14 @@ Add new administrative user for JBoss
 
         # sudo -u jboss /opt/jboss-as-7.1.1.Final/bin/add-user.sh
 
-Download MySQL driver
+Download MySQL driver from http://dev.mysql.com/downloads/connector/j/.
+The file name is jboss
 
     # cd /tmp
-    # wget http://pyramus.googlecode.com/files/jboss-as-mysql-module-7.1.1.zip
+    # wget https://github.com/otavanopisto/pyramus/raw/master/jboss-as-mysql-module-7.1.1.zip
+
 Extract driver into JBoss
+
     # sudo -u jboss unzip jboss-as-mysql-module-7.1.1.zip -d /opt/jboss-as-7.1.1.Final/modules/
 
 Edit /opt/jboss-as-7.1.1.Final/standalone/configuration/standalone.xml with your favourite text editor
