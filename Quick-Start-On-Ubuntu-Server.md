@@ -9,19 +9,26 @@ This guide assumes that you have a fresh Ubuntu Server 12.04 LTS running in your
 We are installing Pyramus on top of JBossAS 7.1.1-final so first we need to get it running.
 
 Install OpenJDK and unzip packages
+
     # sudo apt-get install openjdk-7-jdk unzip
 
 Fetch JBoss tar ball
+
     # cd /tmp
     # wget http://download.jboss.org/jbossas/7.1/jboss-as-7.1.1.Final/jboss-as-7.1.1.Final.tar.gz
+
 Extract JBoss into /opt -folder
+
     # sudo tar -xvf /tmp/jboss-as-7.1.1.Final.tar.gz -C /opt
 
 Add user for jboss 
-    # sudo adduser jboss
+
+    # sudo adduser --system jboss
 
 Change jboss -folder to be owned by jboss -user
+
     # sudo chown -R jboss:jboss /opt/jboss-as-7.1.1.Final/
+
 Add new administrative user for JBoss
 - Type of user: Management user
 - Realm: ManagementRealm
@@ -29,11 +36,11 @@ Add new administrative user for JBoss
     # sudo -u jboss /opt/jboss-as-7.1.1.Final/bin/add-user.sh
 
 Download MySQL driver
+
     # cd /tmp
     # wget http://pyramus.googlecode.com/files/jboss-as-mysql-module-7.1.1.zip
 Extract driver into JBoss
     # sudo -u jboss unzip jboss-as-mysql-module-7.1.1.zip -d /opt/jboss-as-7.1.1.Final/modules/
-
 
 Edit /opt/jboss-as-7.1.1.Final/standalone/configuration/standalone.xml with your favourite text editor
 
@@ -46,6 +53,7 @@ Locate "urn:jboss:domain:datasources:1.0" -subsystem. Find drivers inside in and
     </driver>
 
 Add datasource for Pyramus before drivers -tag.
+
     <datasource jta="true" jndi-name="java:/jdbc/pyramus" pool-name="jdbc/pyramus" enabled="true" use-ccm="false">
       <connection-url>jdbc:mysql://localhost:3306/pyramus</connection-url>
       <driver>mysql</driver>
@@ -78,6 +86,7 @@ Locate interfaces and change the contents of public interface to `<any-address/>
 ## Database
 
 Install MySQL
+
     sudo apt-get install mysql-server
 Login to MySQL as root and create new database and user for it.
     # mysql -p -u root
@@ -90,12 +99,14 @@ Login to MySQL as root and create new database and user for it.
 TODO: Write how to install xmldb-updater
 
 Download latest database updates from http://code.google.com/p/pyramus/downloads/ and extract them to /opt/pyramus-updates 
+
     # cd /tmp
     # wget https://pyramus.googlecode.com/files/updates-0.6.3.zip
     # sudo mkdir /opt/pyramus-updates
     # sudo unzip /tmp/updates-0.6.3.zip -d /opt/pyramus-updates
 Run updater to create database
     # sudo java -jar /opt/pyramus-updater/xmldb-updater-2.0.0.jar --databaseDriversFolder /opt/jboss-as-7.1.1.Final/modules/com/mysql/jdbc/main/ --databaseUrl jdbc:mysql://localhost:3306/pyramus --databaseUsername pyramus --databasePassword pyramus --databaseVendor MySQL --force /opt/pyramus-updates/updates/
+
 ## WebServices
 
 Edit /opt/jboss-as-7.1.1.Final/standalone/configuration/standalone.xml with your favourite text editor
@@ -158,6 +169,7 @@ Locate "socket-binding-group" and change socket bindings for http and https 80 a
 ## Pyramus
 
 Download pyramus and pyramusreports wars from Maven repository.
+
     # cd /tmp
     # wget http://maven.otavanopisto.fi:7070/nexus/content/repositories/releases/fi/pyramus/pyramus/0.6.4/pyramus-0.6.4.war
     # wget http://maven.otavanopisto.fi:7070/nexus/content/repositories/releases/fi/pyramus/reports/0.6.4/reports-0.6.4.war
@@ -190,6 +202,7 @@ Create new file /etc/init.d/jboss with following contents:
     esac  
 
 Add execute permission to that file and set JBoss to start in Linux start up and shutdown in Linux shutdown
+
     # sudo chmod a+x /etc/init.d/jboss
     # cd /etc/rc2.d/
     # sudo ln -s ../init.d/jboss ./S99jboss
