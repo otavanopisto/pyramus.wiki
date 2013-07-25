@@ -33,7 +33,9 @@ Add new administrative user for JBoss
 - Type of user: Management user
 - Realm: ManagementRealm
 
-        # sudo -u jboss /opt/jboss-as-7.1.1.Final/bin/add-user.sh
+with
+
+    # sudo -u jboss /opt/jboss-as-7.1.1.Final/bin/add-user.sh
 
 Download MySQL driver from http://dev.mysql.com/downloads/connector/j/.
 The file name is jboss
@@ -90,7 +92,7 @@ Locate interfaces and change the contents of public interface to `<any-address/>
 
 Install MySQL
 
-    sudo apt-get install mysql-server
+    # sudo apt-get install mysql-server
 
 Login to MySQL as root and create new database and user for it.
 
@@ -103,13 +105,15 @@ Login to MySQL as root and create new database and user for it.
 
 TODO: Write how to install xmldb-updater
 
-Download latest database updates from http://code.google.com/p/pyramus/downloads/ and extract them to /opt/pyramus-updates 
+Download latest database updates from http://code.google.com/p/pyramus/downloads/ and extract them to /opt/pyramus-updates
 
     # cd /tmp
     # wget https://pyramus.googlecode.com/files/updates-0.6.3.zip
     # sudo mkdir /opt/pyramus-updates
     # sudo unzip /tmp/updates-0.6.3.zip -d /opt/pyramus-updates
+
 Run updater to create database
+
     # sudo java -jar /opt/pyramus-updater/xmldb-updater-2.0.0.jar --databaseDriversFolder /opt/jboss-as-7.1.1.Final/modules/com/mysql/jdbc/main/ --databaseUrl jdbc:mysql://localhost:3306/pyramus --databaseUsername pyramus --databasePassword pyramus --databaseVendor MySQL --force /opt/pyramus-updates/updates/
 
 ## WebServices
@@ -150,7 +154,7 @@ Add new user with following settings:
 - Password = (password)
 - Roles = WebServices
 
-      sudo -u jboss /opt/jboss-as-7.1.1.Final/bin/add-user.sh
+    # sudo -u jboss /opt/jboss-as-7.1.1.Final/bin/add-user.sh
 
 ### Sertificate
 
@@ -158,11 +162,16 @@ Add new user with following settings:
 
 Create new keystore into /opt/jboss-as-7.1.1.Final/standalone/configuration/. 
 **Use your host name as CN (e.g. www.pyramus.dev)**
+
     # sudo keytool -genkey -keysize 2048 -keyalg RSA -keystore /opt/jboss-as-7.1.1.Final/standalone/configuration/jboss.keystore -alias tomcat
+
 Export cer file from keystore
-    sudo keytool -exportcert -keystore /opt/jboss-as-7.1.1.Final/standalone/configuration/jboss.keystore -alias tomcat -file /tmp/tmp.cer
+
+    # sudo keytool -exportcert -keystore /opt/jboss-as-7.1.1.Final/standalone/configuration/jboss.keystore -alias tomcat -file /tmp/tmp.cer
+
 Import cer file back to keystore as trusted
-    sudo keytool -import -v -trustcacerts -alias root -keystore /opt/jboss-as-7.1.1.Final/standalone/configuration/jboss.keystore -file /tmp/tmp.cer
+
+    # sudo keytool -import -v -trustcacerts -alias root -keystore /opt/jboss-as-7.1.1.Final/standalone/configuration/jboss.keystore -file /tmp/tmp.cer
 
 Edit /opt/jboss-as-7.1.1.Final/standalone/configuration/standalone.xml with your favourite text editor
 
@@ -180,7 +189,9 @@ Download pyramus and pyramusreports wars from Maven repository.
     # cd /tmp
     # wget http://maven.otavanopisto.fi:7070/nexus/content/repositories/releases/fi/pyramus/pyramus/0.6.4/pyramus-0.6.4.war
     # wget http://maven.otavanopisto.fi:7070/nexus/content/repositories/releases/fi/pyramus/reports/0.6.4/reports-0.6.4.war
+
 Copy wars into deployments -folder as ROOT.war and PyramusReports.war.
+
     # sudo -u jboss cp pyramus-0.6.4.war /opt/jboss-as-7.1.1.Final/standalone/deployments/ROOT.war
     # sudo -u jboss cp reports-0.6.4.war /opt/jboss-as-7.1.1.Final/standalone/deployments/PyramusReports.war
 
