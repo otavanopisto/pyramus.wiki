@@ -59,10 +59,13 @@
 - Edit JBoss/standalone/configuration/standalone.xml file
 - Locate urn:jboss:domain:web:1.1 -subsystem
 - Add redirect-port="443" attribute into http connector
-- Add https connector:
+
+And add https connector:
+
     <connector name="https" protocol="HTTP/1.1" scheme="https" socket-binding="https" secure="true">
       <ssl name="ssl" key-alias="tomcat" password="password" certificate-key-file="../standalone/configuration/jboss.keystore" protocol="TLS" verify-client="false"/>
     </connector>
+
 - Change http and https ports into 80 and 443 in socket-binding-group
 
 ### Official Sertificate
@@ -71,20 +74,19 @@ TODO
 
 ## WebServices
 
-- Locate urn:jboss:domain:security:1.1 subsystem from JBoss/standalone/configuration/standalone.xml
-- Add new security domain inside security-domains tag:
-{{{ 
-<security-domain name="WebServices" cache-type="default">
-  <authentication>
-    <login-module code="RealmUsersRoles" flag="required">
-      <module-option name="realm" value="WebServices"/>
-      <module-option name="password-stacking" value="useFirstPass"/>
-      <module-option name="rolesProperties" value="${jboss.server.config.dir}/application-roles.properties"/>
-      <module-option name="usersProperties" value="${jboss.server.config.dir}/application-users.properties"/>
-    </login-module>
-  </authentication>
-</security-domain>  
-}}}
+Locate urn:jboss:domain:security:1.1 subsystem from JBoss/standalone/configuration/standalone.xml and add new security domain inside security-domains tag:
+
+    <security-domain name="WebServices" cache-type="default">
+      <authentication>
+        <login-module code="RealmUsersRoles" flag="required">
+          <module-option name="realm" value="WebServices"/>
+          <module-option name="password-stacking" value="useFirstPass"/>
+          <module-option name="rolesProperties" value="${jboss.server.config.dir}/application-roles.properties"/>
+          <module-option name="usersProperties" value="${jboss.server.config.dir}/application-users.properties"/>
+        </login-module>
+      </authentication>
+    </security-domain>  
+
 - Go to JBoss/bin folder and run add-user.sh (or add-user.bat in Windows)
 - Type of user = **Application User**
 - Realm = **WebServices**
