@@ -9,6 +9,7 @@ This guide assumes that you have a fresh Ubuntu Server 12.04 LTS running in your
 We are installing Pyramus on top of JBossAS 7.1.1-final so first we need to get it running.
 
 Install OpenJDK and unzip packages
+    # sudo apt-get update
 
     # sudo apt-get install openjdk-7-jdk unzip
 
