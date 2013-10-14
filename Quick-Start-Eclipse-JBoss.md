@@ -29,7 +29,9 @@ git clone https://github.com/otavanopisto/pyramus.git
 ## Projects
 
 - Import Pyramus project into workspace
--import existing maven project 
+-import existing maven project --click advanced options and add name template
+pyramus - [artifactId]-[version] (helps you to organise projects in eclipse workspace)
+
 
 ## Database
 
