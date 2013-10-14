@@ -21,7 +21,9 @@ Install git
 
 clone  pyramus project from github repository to your working git pyramus directory
 
-git clone https://github.com/otavanopisto/pyramus.git(this copies the master-branch to your working directory, the branch may change in case there are changes being made to branching of pyramus)
+git clone https://github.com/otavanopisto/pyramus.git 
+
+(this copies the master-branch to your working directory, the branch may change in case there are changes being made to branching of pyramus)
 
 
 ## Projects
