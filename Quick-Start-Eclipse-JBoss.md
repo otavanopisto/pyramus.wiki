@@ -56,7 +56,47 @@ pyramus - [artifactId]-[version]
 - Download and extract JBoss (http://www.jboss.org/jbossas/downloads/)
 - Navigate to JBoss/bin folder in console (or command prompt in windows)
 - Run ./add-user.sh (or add-user.bat in windows) and add new Management User to ManagementRealm
-- Copy mysql connector jar into JBoss/standalone/deployments folder
+- unzip jboss-as-mysql-module-7.1.1.zip -d /installationd_dir/jboss-as-7.1.1.Final/modules/
+- edit standalone/configuration/standalone.xml 
+
+Locate "urn:jboss:domain:datasources:1.0" -subsystem. Find drivers inside in and add mysql driver inside that.
+
+<driver name="mysql" module="com.mysql.jdbc">
+  <driver-class>com.mysql.jdbc.Driver</driver-class>
+</driver>
+
+Add datasource for Pyramus before drivers -tag.
+
+<datasource jta="true" jndi-name="java:/jdbc/pyramus" pool-name="jdbc/pyramus" enabled="true" use-ccm="false">
+  <connection-url>jdbc:mysql://localhost:3306/pyramus</connection-url>
+  <driver>mysql</driver>
+  <security>
+    <user-name>user</user-name>
+    <password>password</password>
+  </security>
+  <validation>
+    <validate-on-match>false</validate-on-match>
+    <background-validation>false</background-validation>
+  </validation>
+  <statement>
+    <share-prepared-statements>false</share-prepared-statements>
+  </statement>
+</datasource>
+
+Locate "urn:jboss:domain:web:1.1"" -subsystem and change enable-welcome-root to false in virtual-server and change alias example.com to match your address.
+
+<virtual-server name="default-host" enable-welcome-root="false">
+  <alias name="localhost"/>
+  <alias name="test.pyramus.fi"/>
+</virtual-server>  
+
+Locate interfaces and change the contents of public interface to <any-address/>
+
+<interface name="public">
+  <any-address/>
+</interface>  
+
+
 - Create new keystore into JBoss/standalone/configuration -folder
 - keytool -genkey -keysize 2048 -keyalg RSA -keystore jboss.keystore -alias tomcat
 - Use your host name as CN (e.g. dev.pyramus.fi)
