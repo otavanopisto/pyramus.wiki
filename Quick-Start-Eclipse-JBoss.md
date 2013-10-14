@@ -61,11 +61,14 @@ pyramus - [artifactId]-[version]
 
 Locate "urn:jboss:domain:datasources:1.0" -subsystem. Find drivers inside in and add mysql driver inside that.
 
+
 <driver name="mysql" module="com.mysql.jdbc">
   <driver-class>com.mysql.jdbc.Driver</driver-class>
 </driver>
 
+
 Add datasource for Pyramus before drivers -tag.
+
 
 <datasource jta="true" jndi-name="java:/jdbc/pyramus" pool-name="jdbc/pyramus" enabled="true" use-ccm="false">
   <connection-url>jdbc:mysql://localhost:3306/pyramus</connection-url>
@@ -83,6 +86,7 @@ Add datasource for Pyramus before drivers -tag.
   </statement>
 </datasource>
 
+
 Locate "urn:jboss:domain:web:1.1"" -subsystem and change enable-welcome-root to false in virtual-server and change alias example.com to match your address.
 
 <virtual-server name="default-host" enable-welcome-root="false">
@@ -95,6 +99,7 @@ Locate interfaces and change the contents of public interface to <any-address/>
 <interface name="public">
   <any-address/>
 </interface>  
+
 
 
 - Create new keystore into JBoss/standalone/configuration -folder
