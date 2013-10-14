@@ -9,30 +9,17 @@
 
 
 
-## Git
-
-Install git
---configure git with the following commands
-
--git config --global user.name "your name"
 
 
--git config --global user.email user@email.com
-
-clone  pyramus project from github repository to your working git pyramus directory
-
-git clone https://github.com/otavanopisto/pyramus.git 
-
-(this copies the master-branch to your working directory, the branch may change in case there are changes being made to branching of pyramus)
 
 
 ## Projects
 
-- Import Pyramus project into workspace
--import existing maven project --click advanced options and add name template
-pyramus - [artifactId]-[version]     
+- import pyramus project into your working directory using jboss tools integrated git repository viewer
 
-(helps you to organise projects in eclipse workspace)
+https://github.com/otavanopisto/pyramus.git 
+
+(this copies the master-branch to your working directory, the branch may change in case there are changes being made to branching of pyramus)
 
 
 ## Database
