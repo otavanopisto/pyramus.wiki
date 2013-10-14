@@ -15,6 +15,8 @@ Install git
 --configure git with the following commands
 
 -git config --global user.name "your name"
+
+
 -git config --global user.email user@email.com
 
 clone  pyramus project from github repository to your working git pyramus directory
