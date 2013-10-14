@@ -4,26 +4,24 @@
 
 - Download and extract Eclipse (http://www.eclipse.org/downloads/)
 - Start Eclipse
-- Install following items from "http://download.eclipse.org/releases/indigo" update site
-- Web, XML, Java EE and OSGi Enterprise Development
-- Dali Java Persistence Tools - JPA Support
-- Eclipse Faceted Project Framework
-- Eclipse Java EE Developer Tools
-- Eclipse Java Web Developer Tools
-- Eclipse Web Developer Tools
-- JavaScript Development Tools
-- Install following items from "http://download.jboss.org/jbosstools/updates/development/indigo/" update site:
-- JBoss Maven Support
-- JBoss Maven Hibernate Configurator
-- JBoss Maven Integration
-- JBoss Web and Java EE Development
-- Hibernate Tools
-- JBoss WebServices Tools
-- JBossAS Tools
+- Install following items from Eclipse Market place
+- Jboss tools
+## Git
+
+Install git
+--configure git with the following commands
+-git config --global user.name "your name"
+-git config --global user.email user@email.com
+
+clone  pyramus project from github repository to your working git pyramus directory
+
+git clone https://github.com/otavanopisto/pyramus.git(this copies the master-branch to your working directory, the branch may change in case there are changes being made to branching of pyramus)
+
 
 ## Projects
 
 - Import Pyramus project into workspace
+-import existing maven project 
 
 ## Database
 
