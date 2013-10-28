@@ -14,7 +14,7 @@ Install OpenJDK and unzip packages
     # sudo apt-get install openjdk-7-jdk unzip
 
 Follow on using a root terminal, or change into root with
-    $ sudo -s
+    `$ sudo -s`
 
 Fetch JBoss tar ball
 
