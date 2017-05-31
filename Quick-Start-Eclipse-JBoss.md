@@ -40,8 +40,8 @@ https://github.com/otavanopisto/pyramus.git
 
 ## JBoss
 
-- Download and extract JBoss (http://www.jboss.org/jbossas/downloads/)
-- Navigate to JBoss/bin folder in console (or command prompt in windows)
+- Download and extract WildFly 10.1 (http://wildfly.org/)
+- Navigate to WildFly/bin folder in console (or command prompt in windows)
 - Run ./add-user.sh (or add-user.bat in windows) and add new Management User to ManagementRealm
 - unzip jboss-as-mysql-module-7.1.1.zip -d /installationd_dir/jboss-as-7.1.1.Final/modules/
 - edit standalone/configuration/standalone.xml 
